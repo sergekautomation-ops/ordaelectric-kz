@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       МЕТА: замените на свои данные
+  ============================================================ -->
+  <title>OrdaElectric — Услуги электрика и автоматики в Астане | ordaelectric.kz</title>
+  <meta name="description" content="Профессиональный электрик и автоматика в Астане. Выезд за 30 минут. Монтаж проводки, установка розеток, сборка щитов, КИПиА. Без выходных." />
+  <link rel="canonical" href="https://www.ordaelectric.kz" />
+
+  <!-- Google Fonts: Oswald (заголовки) + Inter (текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       ТОКЕНЫ: меняйте цвета и шрифты здесь
+    ============================================================ */
+    :root {
+      --clr-bg:        #141414;   /* основной фон (тёмный) */
+      --clr-surface:   #1F1F1F;   /* фон карточек */
+      --clr-border:    #2E2E2E;   /* рамки */
+      --clr-accent:    #F5C518;   /* жёлто-янтарный акцент */
+      --clr-accent-dk: #D4A800;   /* тёмнее акцент (hover) */
+      --clr-light-bg:  #F4F4F4;   /* светлый фон секций */
+      --clr-light-card:#FFFFFF;
+      --clr-text:      #E8E8E8;   /* основной текст на тёмном */
+      --clr-muted:     #888888;
+      --clr-dark-text: #1A1A1A;   /* текст на светлом фоне */
+
+      --font-display: 'Oswald', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,.35);
+      --transition: .22s ease;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       УТИЛИТЫ
+    ============================================================ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--clr-accent);
+      color: var(--clr-dark-text);
+    }
+    .btn-primary:hover { background: var(--clr-accent-dk); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--clr-accent);
+      color: var(--clr-accent);
+    }
+    .btn-outline:hover { background: var(--clr-accent); color: var(--clr-dark-text); transform: translateY(-2px); }
+
+    .btn-sm { padding: 10px 20px; font-size: .9rem; }
+
+    /* Заголовки секций */
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: .02em;
+    }
+    .section-title.dark { color: var(--clr-dark-text); }
+    .section-sub {
+      color: var(--clr-muted);
+      margin-top: 12px;
+      max-width: 560px;
+      font-size: .95rem;
+    }
+    .section-sub.dark { color: #555; }
+
+    /* Скрол-анимация */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(20,20,20,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border);
+      transition: box-shadow var(--transition);
+    }
+    .header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.5); }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    /* Логотип SVG */
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .logo svg {
+      height: 52px;
+      width: auto;
+    }
+    .footer__logo .logo svg {
+      height: 48px;
+    }
+
+    /* Телефон в шапке */
+    .header__phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--clr-text);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: color var(--transition);
+    }
+    .header__phone i { color: var(--clr-accent); }
+    .header__phone:hover { color: var(--clr-accent); }
+
+    .header__actions { display: flex; align-items: center; gap: 16px; }
+
+    /* Скрытие телефона на маленьких экранах */
+    @media (max-width: 600px) {
+      .header__phone { display: none; }
+      .btn.btn-sm.btn-primary { padding: 10px 16px; font-size: .8rem; }
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 68px; /* высота хедера */
+      overflow: hidden;
+      background: var(--clr-bg);
+    }
+
+    /* Сетчатый паттерн на фоне */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,197,24,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,24,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Градиентный световой блик */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(245,197,24,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0 60px;
+    }
+
+    .hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245,197,24,.12);
+      border: 1px solid rgba(245,197,24,.3);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 24px;
+    }
+    .hero__tag i { font-size: .7rem; }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: .01em;
+      color: #fff;
+      max-width: 740px;
+      margin-bottom: 20px;
+    }
+    .hero__title mark {
+      background: none;
+      color: var(--clr-accent);
+    }
+
+    .hero__sub {
+      color: #aaa;
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    /* Преимущества */
+    .hero__perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--clr-text);
+    }
+    .perk i { color: var(--clr-accent); font-size: .85rem; }
+
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    /* Большая кнопка WhatsApp */
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+    }
+    .btn-whatsapp:hover { background: #1ebe5b; transform: translateY(-2px); }
+
+    /* Декоративная молния (SVG inline) */
+    .hero__bolt {
+      position: absolute;
+      right: 4%;
+      bottom: 8%;
+      width: clamp(180px, 28vw, 340px);
+      opacity: .07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ============================================================
+       РАЗДЕЛИТЕЛЬ — ЗИГЗАГ (signature element)
+    ============================================================ */
+    .divider-zigzag {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      background: var(--clr-bg);
+    }
+    .divider-zigzag svg { display: block; }
+
+    /* ============================================================
+       СЕКЦИЯ УСЛУГ
+    ============================================================ */
+    .services {
+      background: var(--clr-light-bg);
+      padding: 90px 0;
+    }
+
+    .services__head {
+      margin-bottom: 52px;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--clr-light-card);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-top: 3px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.13);
+      border-top-color: var(--clr-accent);
+    }
+
+    .card__icon {
+      width: 52px; height: 52px;
+      background: rgba(245,197,24,.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--clr-accent);
+    }
+
+    .card__title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--clr-dark-text);
+      line-height: 1.3;
+    }
+
+    .card__desc {
+      font-size: .88rem;
+      color: #666;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .card__price {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--clr-dark-text);
+    }
+    .card__price span {
+      font-size: .85rem;
+      font-weight: 400;
+      color: #999;
+      font-family: var(--font-body);
+    }
+
+    /* ============================================================
+       СХЕМА РАБОТЫ
+    ============================================================ */
+    .process {
+      background: var(--clr-bg);
+      padding: 90px 0;
+    }
+
+    .process__head { margin-bottom: 56px; }
+
+    .process__steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+
+    /* Горизонтальная линия между шагами (только на широких экранах) */
+    .process__steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 36px);
+      right: calc(12.5% + 36px);
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg, var(--clr-accent) 0, var(--clr-accent) 8px,
+        transparent 8px, transparent 18px
+      );
+      pointer-events: none;
+    }
+
+    @media (max-width: 720px) {
+      .process__steps::before { display: none; }
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px 32px;
+      position: relative;
+    }
+
+    .step__num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--clr-surface);
+      border: 2px solid var(--clr-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--clr-accent);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      transition: background var(--transition), color var(--transition);
+    }
+    .step:hover .step__num {
+      background: var(--clr-accent);
+      color: var(--clr-dark-text);
+    }
+
+    .step__title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .step__desc {
+      font-size: .85rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #0E0E0E;
+      border-top: 1px solid var(--clr-border);
+      padding: 60px 0 32px;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .footer__logo { margin-bottom: 16px; }
+
+    .footer__desc {
+      font-size: .88rem;
+      color: var(--clr-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+
+    .footer__col-title {
+      font-family: var(--font-display);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--clr-accent);
+      margin-bottom: 18px;
+    }
+
+    .footer__contacts li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: .9rem;
+      color: #bbb;
+    }
+    .footer__contacts li i {
+      color: var(--clr-accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 16px;
+    }
+
+    .footer__hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .88rem;
+      color: #bbb;
+      padding: 6px 0;
+      border-bottom: 1px solid #1f1f1f;
+    }
+    .footer__hours li:last-child { border-bottom: none; }
+    .footer__hours .day { color: #888; }
+    .footer__hours .time { font-weight: 600; color: #ddd; }
+
+    .footer__bottom {
+      border-top: 1px solid var(--clr-border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__copy {
+      font-size: .82rem;
+      color: #555;
+    }
+
+    /* ============================================================
+       FLOATING WHATSAPP BUTTON
+    ============================================================ */
+    .fab-wa {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 200;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 18px rgba(37,211,102,.45);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .fab-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 26px rgba(37,211,102,.6);
+    }
+
+    /* Пульсирующий кружок вокруг кнопки */
+    .fab-wa::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,.45);
+      animation: pulse 2.2s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.55); }
+    }
+
+    /* ============================================================
+       RESPONSIVE TWEAKS
+    ============================================================ */
+    @media (max-width: 480px) {
+      .hero__cta { flex-direction: column; width: 100%; }
+      .hero__cta .btn { width: 100%; justify-content: center; }
+      .btn-whatsapp { font-size: .95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .fab-wa::before { animation: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       ПЛАВАЮЩАЯ КНОПКА WHATSAPP (всегда видна)
+  ============================================================ -->
+  <!-- ЗАМЕНИТЕ номер: 77776202688 → ваш номер (без + и пробелов) -->
+  <a
+    class="fab-wa"
+    href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%BD%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D1%8B%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+    target="_blank"
+    rel="noopener"
+    aria-label="Написать в WhatsApp"
+  >
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header__inner">
+
+        <!-- Логотип SVG -->
+        <a href="#hero" class="logo" aria-label="Elorda Electric — на главную">
+          <svg viewBox="0 0 310 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Шестиугольник-эмблема -->
+            <polygon points="27,4 50,17 50,43 27,56 4,43 4,17" fill="#1A1A1A" stroke="#F5C518" stroke-width="2"/>
+            <polygon points="27,0 54,15.5 54,46.5 27,62 0,46.5 0,15.5" fill="none" stroke="#F5C518" stroke-width="0.8" opacity="0.3"/>
+            <!-- Молния -->
+            <polygon points="30,8 19,29 25.5,29 20,52 37,27 30,27 37,8" fill="#F5C518"/>
+            <!-- Текст ELORDA -->
+            <text x="62" y="24" font-family="Oswald,Arial Narrow,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="2">ELORDA</text>
+            <!-- Линия-разделитель -->
+            <line x1="62" y1="30" x2="308" y2="30" stroke="#F5C518" stroke-width="1" opacity="0.7"/>
+            <!-- Текст ELECTRIC -->
+            <text x="64" y="44" font-family="Oswald,Arial Narrow,sans-serif" font-size="13" font-weight="400" fill="#F5C518" letter-spacing="5">ELECTRIC</text>
+            <!-- Подпись снизу -->
+            <text x="64" y="60" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="400" fill="#777777" letter-spacing="1.5">Услуги электрика и КИПиА · Астана</text>
+          </svg>
+        </a>
+
+        <div class="header__actions">
+          <!-- ЗАМЕНИТЕ номер телефона на свой -->
+          <a href="tel:+77776202688" class="header__phone">
+            <i class="fas fa-phone-alt"></i>
+            +7 777 620-26-88
+          </a>
+
+          <!-- Кнопка «Вызвать мастера» — ведёт в WhatsApp -->
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%8B%D0%B7%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fas fa-bolt"></i>
+            Вызвать мастера
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Декоративная молния SVG -->
+    <svg class="hero__bolt" viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="110,0 40,200 100,200 60,360 170,140 108,140 160,0" fill="#F5C518"/>
+    </svg>
+
+    <div class="container">
+      <div class="hero__inner">
+
+        <div class="hero__tag reveal">
+          <i class="fas fa-circle"></i>
+          Работаем без выходных · Выезд по всему городу
+        </div>
+
+        <!-- Заголовок Hero -->
+        <h1 class="hero__title reveal">
+          Услуги электрика<br />
+          и автоматики в <mark>Астане</mark>.<br />
+          Быстро, качественно,<br />
+          с гарантией!
+        </h1>
+
+        <p class="hero__sub reveal">
+          Профессиональный монтаж и ремонт электрики в квартирах, домах и офисах.
+          Более 500 выполненных объектов. Гарантия на все виды работ.
+        </p>
+
+        <!-- Преимущества -->
+        <ul class="hero__perks reveal">
+          <li class="perk"><i class="fas fa-stopwatch"></i>Выезд за 30 минут</li>
+          <li class="perk"><i class="fas fa-hard-hat"></i>Опыт 10+ лет</li>
+          <li class="perk"><i class="fas fa-calendar-check"></i>Без выходных</li>
+          <li class="perk"><i class="fas fa-shield-alt"></i>Гарантия на работы</li>
+        </ul>
+
+        <!-- CTA-кнопки -->
+        <div class="hero__cta reveal">
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%BD%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D1%8B%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-whatsapp"
+          >
+            <i class="fab fa-whatsapp"></i>
+            Заказать через WhatsApp
+          </a>
+
+          <a href="tel:+77776202688" class="btn btn-outline">
+            <i class="fas fa-phone-alt"></i>
+            Позвонить
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Зигзаг-разделитель (signature element) -->
+  <div class="divider-zigzag">
+    <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="48">
+      <polygon points="0,0 1440,0 1440,48 1200,20 960,48 720,20 480,48 240,20 0,48" fill="#F4F4F4"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       УСЛУГИ И ЦЕНЫ
+  ============================================================ -->
+  <section class="services" id="services">
+    <div class="container">
+
+      <div class="services__head reveal">
+        <span class="section-label">Прайс-лист</span>
+        <h2 class="section-title dark">Наши услуги</h2>
+        <p class="section-sub dark">
+          Все работы выполняются в соответствии с ПУЭ. Точная стоимость определяется
+          после осмотра объекта — выезд на замер бесплатно.
+        </p>
+      </div>
+
+      <div class="services__grid">
+
+        <!-- КАРТОЧКА 1 -->
+        <div class="card reveal">
+          <div class="card__icon"><i class="fas fa-plug"></i></div>
+          <div class="card__title">Монтаж проводки</div>
+          <p class="card__desc">
+            Прокладка скрытой и открытой проводки в квартирах, домах,
+            офисах. Расчёт нагрузки и подбор сечения кабеля.
+          </p>
+          <div class="card__price">от 10 000 ₸ <span>/ точка</span></div>
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BA%D0%B8.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Заказать
+          </a>
+        </div>
+
+        <!-- КАРТОЧКА 2 -->
+        <div class="card reveal">
+          <div class="card__icon"><i class="fas fa-toggle-on"></i></div>
+          <div class="card__title">Розетки и выключатели</div>
+          <p class="card__desc">
+            Установка, замена и перенос розеток, выключателей,
+            диммеров и USB-розеток любых производителей.
+          </p>
+          <div class="card__price">от 2 000 ₸ <span>/ шт.</span></div>
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%80%D0%BE%D0%B7%D0%B5%D1%82%D0%BE%D0%BA%20%D0%B8%20%D0%B2%D1%8B%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%B9.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Заказать
+          </a>
+        </div>
+
+        <!-- КАРТОЧКА 3 -->
+        <div class="card reveal">
+          <div class="card__icon"><i class="fas fa-server"></i></div>
+          <div class="card__title">Сборка электрощитов</div>
+          <p class="card__desc">
+            Проектирование и сборка квартирных, домовых и офисных
+            щитков. Автоматы, УЗО, дифавтоматы, реле напряжения.
+          </p>
+          <div class="card__price">от 15 000 ₸ <span>/ щит</span></div>
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%A1%D0%B1%D0%BE%D1%80%D0%BA%D0%B0%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%89%D0%B8%D1%82%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Заказать
+          </a>
+        </div>
+
+        <!-- КАРТОЧКА 4 -->
+        <div class="card reveal">
+          <div class="card__icon"><i class="fas fa-search"></i></div>
+          <div class="card__title">Поиск неисправностей</div>
+          <p class="card__desc">
+            Диагностика и устранение неисправностей: выбивает
+            автоматы, искрят розетки, нет освещения, короткое замыкание.
+          </p>
+          <div class="card__price">от 20 000 ₸ <span>/ вызов</span></div>
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%9F%D0%BE%D0%B8%D1%81%D0%BA%20%D0%BD%D0%B5%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Заказать
+          </a>
+        </div>
+
+        <!-- КАРТОЧКА 5 -->
+        <div class="card reveal">
+          <div class="card__icon"><i class="fas fa-car"></i></div>
+          <div class="card__title">Выезд мастера по городу</div>
+          <p class="card__desc">
+            Оперативный выезд электрика в любой район Астаны.
+            Мастер прибудет в удобное для вас время.
+          </p>
+          <div class="card__price">5 000 ₸ <span>/ выезд</span></div>
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%3A%20%D0%92%D1%8B%D0%B5%D0%B7%D0%B4%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Заказать
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Зигзаг-разделитель (обратный) -->
+  <div style="background:#F4F4F4; line-height:0; overflow:hidden;">
+    <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="48">
+      <polygon points="0,48 1440,48 1440,0 1200,28 960,0 720,28 480,0 240,28 0,0" fill="#141414"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       СХЕМА РАБОТЫ
+  ============================================================ -->
+  <section class="process" id="process">
+    <div class="container">
+
+      <div class="process__head reveal" style="text-align:center;">
+        <span class="section-label">Как это работает</span>
+        <h2 class="section-title">Всего 4 шага</h2>
+        <p class="section-sub" style="margin:12px auto 0; text-align:center;">
+          От заявки до полной готовности — быстро и без лишних хлопот.
+        </p>
+      </div>
+
+      <div class="process__steps">
+
+        <div class="step reveal">
+          <div class="step__num">1</div>
+          <div class="step__title">Заявка</div>
+          <p class="step__desc">
+            Звоните или пишите в WhatsApp — ответим в течение 5 минут
+            и уточним детали задачи.
+          </p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step__num">2</div>
+          <div class="step__title">Расчёт цены</div>
+          <p class="step__desc">
+            Выезжаем на объект, проводим осмотр и называем точную
+            стоимость. Осмотр — бесплатно.
+          </p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step__num">3</div>
+          <div class="step__title">Выполнение работ</div>
+          <p class="step__desc">
+            Мастер приступает к работе в согласованное время.
+            Всё чисто, аккуратно, в срок.
+          </p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step__num">4</div>
+          <div class="step__title">Оплата и гарантия</div>
+          <p class="step__desc">
+            Оплачиваете только после приёмки работ. Выдаём гарантию
+            на все виды работ от 1 года.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+
+      <div class="footer__grid">
+
+        <!-- Колонка 1: О компании -->
+        <div>
+          <div class="footer__logo">
+            <a href="#hero" class="logo" aria-label="Elorda Electric — на главную">
+              <svg viewBox="0 0 310 66" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="27,4 50,17 50,43 27,56 4,43 4,17" fill="#1A1A1A" stroke="#F5C518" stroke-width="2"/>
+                <polygon points="27,0 54,15.5 54,46.5 27,62 0,46.5 0,15.5" fill="none" stroke="#F5C518" stroke-width="0.8" opacity="0.3"/>
+                <polygon points="30,8 19,29 25.5,29 20,52 37,27 30,27 37,8" fill="#F5C518"/>
+                <text x="62" y="24" font-family="Oswald,Arial Narrow,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="2">ELORDA</text>
+                <line x1="62" y1="30" x2="308" y2="30" stroke="#F5C518" stroke-width="1" opacity="0.7"/>
+                <text x="64" y="44" font-family="Oswald,Arial Narrow,sans-serif" font-size="13" font-weight="400" fill="#F5C518" letter-spacing="5">ELECTRIC</text>
+                <text x="64" y="60" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="400" fill="#777777" letter-spacing="1.5">Услуги электрика и КИПиА · Астана</text>
+              </svg>
+            </a>
+          </div>
+          <p class="footer__desc">
+            Профессиональные электромонтажные работы любой сложности.
+            Работаем быстро, качественно и с гарантией.
+          </p>
+          <!-- WhatsApp-кнопка в футере -->
+          <a
+            href="https://wa.me/77776202688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%BD%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D1%8B%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA%D0%B0.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0."
+            target="_blank"
+            rel="noopener"
+            class="btn btn-whatsapp btn-sm"
+          >
+            <i class="fab fa-whatsapp"></i> Написать в WhatsApp
+          </a>
+        </div>
+
+        <!-- Колонка 2: Контакты -->
+        <div>
+          <div class="footer__col-title">Контакты</div>
+          <ul class="footer__contacts">
+            <!-- ЗАМЕНИТЕ телефон на свой -->
+            <li>
+              <i class="fas fa-phone-alt"></i>
+              <a href="tel:+77776202688" style="color:#bbb">+7 777 620-26-88</a>
+            </li>
+            <!-- ЗАМЕНИТЕ WhatsApp-номер на свой -->
+            <li>
+              <i class="fab fa-whatsapp"></i>
+              <a href="https://wa.me/77776202688" target="_blank" rel="noopener" style="color:#bbb">
+                WhatsApp: +7 777 620-26-88
+              </a>
+            </li>
+            <!-- ЗАМЕНИТЕ город / адрес на свой -->
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>г. Астана, выезд по всем районам</span>
+            </li>
+            <!-- ЗАМЕНИТЕ email на свой -->
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:sergekautomation@gmail.com" style="color:#bbb">sergekautomation@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Колонка 3: Режим работы -->
+        <div>
+          <div class="footer__col-title">Режим работы</div>
+          <ul class="footer__hours">
+            <li><span class="day">Пн — Пт</span><span class="time">08:00 – 22:00</span></li>
+            <li><span class="day">Суббота</span><span class="time">09:00 – 21:00</span></li>
+            <li><span class="day">Воскресенье</span><span class="time">09:00 – 20:00</span></li>
+            <li><span class="day">Срочный выезд</span><span class="time" style="color:var(--clr-accent)">24 / 7</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Нижняя строка -->
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2024 Elorda Electric. Все права защищены.</p>
+        <p class="footer__copy">Сайт создан для информационных целей.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* --- Фиксированный хедер: тень при скролле --- */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    /* --- Анимация появления элементов при скролле --- */
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Небольшая задержка для соседних элементов (каскад)
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          siblings.forEach((el, i) => {
+            if (!el.classList.contains('visible')) {
+              setTimeout(() => el.classList.add('visible'), i * 90);
+            }
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* --- Плавный скролл для якорных ссылок --- */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
